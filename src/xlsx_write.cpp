@@ -132,7 +132,7 @@ Array<u8> write_xlsx(
         escape_xml_str(safe_sheet, mr));
 
     compress::ZipWriter zw(mr);
-    (void)zw.add_file("[Content_Types].xml", as_bytes(
+    keel::discard(zw.add_file("[Content_Types].xml", as_bytes(
         "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>"
         "<Types xmlns=\"http://schemas.openxmlformats.org/package/2006/content-types\">"
         "<Default Extension=\"rels\" ContentType=\"application/vnd.openxmlformats-package.relationships+xml\"/>"
@@ -141,21 +141,21 @@ Array<u8> write_xlsx(
         "<Override PartName=\"/xl/worksheets/sheet1.xml\" ContentType=\"application/vnd.openxmlformats-package.spreadsheetml.worksheet+xml\"/>"
         "<Override PartName=\"/xl/styles.xml\" ContentType=\"application/vnd.openxmlformats-package.spreadsheetml.styles+xml\"/>"
         "<Override PartName=\"/xl/sharedStrings.xml\" ContentType=\"application/vnd.openxmlformats-package.spreadsheetml.sharedStrings+xml\"/>"
-        "</Types>"), 0);
-    (void)zw.add_file("_rels/.rels", as_bytes(
+        "</Types>"), 0));
+    keel::discard(zw.add_file("_rels/.rels", as_bytes(
         "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>"
         "<Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\">"
         "<Relationship Id=\"rId1\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument\" Target=\"xl/workbook.xml\"/>"
-        "</Relationships>"), 0);
-    (void)zw.add_file("xl/workbook.xml", as_bytes(wb_xml.as_ref()), 0);
-    (void)zw.add_file("xl/_rels/workbook.xml.rels", as_bytes(
+        "</Relationships>"), 0));
+    keel::discard(zw.add_file("xl/workbook.xml", as_bytes(wb_xml.as_ref()), 0));
+    keel::discard(zw.add_file("xl/_rels/workbook.xml.rels", as_bytes(
         "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>"
         "<Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\">"
         "<Relationship Id=\"rId1\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet\" Target=\"worksheets/sheet1.xml\"/>"
         "<Relationship Id=\"rId2\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles\" Target=\"styles.xml\"/>"
         "<Relationship Id=\"rId3\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/sharedStrings\" Target=\"sharedStrings.xml\"/>"
-        "</Relationships>"), 0);
-    (void)zw.add_file("xl/styles.xml", as_bytes(
+        "</Relationships>"), 0));
+    keel::discard(zw.add_file("xl/styles.xml", as_bytes(
         "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>"
         "<styleSheet xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\">"
         "<fonts count=\"1\"><font><sz val=\"11\"/><name val=\"Calibri\"/></font></fonts>"
@@ -163,9 +163,9 @@ Array<u8> write_xlsx(
         "<borders count=\"1\"><border><left/><right/><top/><bottom/><diagonal/></border></borders>"
         "<cellStyleXfs count=\"1\"><xf numFmtId=\"0\" fontId=\"0\" fillId=\"0\" borderId=\"0\"/></cellStyleXfs>"
         "<cellXfs count=\"1\"><xf numFmtId=\"0\" fontId=\"0\" fillId=\"0\" borderId=\"0\" xfId=\"0\"/></cellXfs>"
-        "</styleSheet>"), 0);
-    (void)zw.add_file("xl/sharedStrings.xml", as_bytes(ss.as_ref()), 6);
-    (void)zw.add_file("xl/worksheets/sheet1.xml", as_bytes(sh.as_ref()), 6);
+        "</styleSheet>"), 0));
+    keel::discard(zw.add_file("xl/sharedStrings.xml", as_bytes(ss.as_ref()), 6));
+    keel::discard(zw.add_file("xl/worksheets/sheet1.xml", as_bytes(sh.as_ref()), 6));
     return zw.finish();
 }
 
